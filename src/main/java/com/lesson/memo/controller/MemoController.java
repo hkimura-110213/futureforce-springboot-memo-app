@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.lesson.memo.model.Memo;
+import com.lesson.memo.model.Priority;
 import com.lesson.memo.repository.MemoRepository;
 
 @Controller
@@ -28,6 +30,12 @@ public class MemoController {
 
     @Autowired
     private MemoRepository memoRepository;
+    
+    @ModelAttribute("priorities")
+    public Priority[] getPriorities() {
+        return Priority.values();
+    }
+
 
     @GetMapping
     public String list(@RequestParam(name = "keyword", required = false) String keyword, Model model) {
@@ -38,7 +46,6 @@ public class MemoController {
         } else {
             memos = memoRepository.findAll();
         }
-
         model.addAttribute("memos", memos);
         model.addAttribute("keyword", keyword);
         return "memo-list";
@@ -116,6 +123,7 @@ public class MemoController {
 
         memoToUpdate.setTitle(memo.getTitle());
         memoToUpdate.setContent(memo.getContent());
+        memoToUpdate.setPriority(memo.getPriority());
         memoToUpdate.setUpdatedAt(LocalDateTime.now());
         memoRepository.save(memoToUpdate);
 
