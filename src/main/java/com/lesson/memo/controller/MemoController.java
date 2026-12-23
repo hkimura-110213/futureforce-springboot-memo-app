@@ -40,17 +40,18 @@ public class MemoController {
     @GetMapping
     public String list(@RequestParam(name = "keyword", required = false) String keyword, Model model) {
         List<Memo> memos;
+        Sort sort = Sort.by(Sort.Direction.ASC, "priority");
 
         if (keyword != null && !keyword.isBlank()) {
-            memos = memoRepository.findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(keyword, keyword);
+            memos = memoRepository.findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(keyword, keyword, sort);
         } else {
-            memos = memoRepository.findAll();
+            memos = memoRepository.findAll(sort);
         }
         model.addAttribute("memos", memos);
         model.addAttribute("keyword", keyword);
         return "memo-list";
     }
-
+    
     @GetMapping("/new")
     public String showForm(Model model) {
         model.addAttribute("memo", new Memo());
