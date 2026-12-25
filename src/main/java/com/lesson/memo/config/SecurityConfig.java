@@ -21,8 +21,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // 登録画面・ログイン画面・CSS・H2コンソールは未ログインでも許可
-                .requestMatchers("/admin/signup", "/admin/signin", "/css/**", "/h2-console/**").permitAll()
+                // 登録画面・ログイン画面・CSSは未ログインでも許可
+                .requestMatchers("/admin/signup", "/admin/signin", "/css/**").permitAll()
                 // それ以外はログイン必須
                 .anyRequest().authenticated()
             )
