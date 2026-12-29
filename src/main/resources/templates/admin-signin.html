@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理者ログイン</title>
+</head>
+<body>
+    <h1>管理者ログイン</h1>
+
+    <p th:if="${param.registered}" style="color: green;">登録が完了しました。ログインしてください。</p>
+    <p th:if="${param.error}" style="color: red;">メールアドレスまたはパスワードが正しくありません。</p>
+    <p th:if="${param.logout}" style="color: green;">ログアウトしました。</p>
+
+    <form th:action="@{/admin/signin}" method="post">
+        <div>
+            <label>メールアドレス：<input type="email" name="email" required></label>
+        </div>
+        <div>
+            <label>パスワード：<input type="password" name="password" required></label>
+        </div>
+        <div>
+            <button type="submit">ログイン</button>
+        </div>
+    </form>
+
+    <div style="margin-top: 16px;">
+        <a th:href="@{/admin/signup}"><button type="button">新規登録画面へ</button></a>
+    </div>
+</body>
+</html>

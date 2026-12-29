@@ -12,6 +12,13 @@
 
 <body>
     <div class="container">
+		<div style="display: flex; justify-content: flex-end; padding: 10px;">
+		    <form th:action="@{/logout}" method="post">
+				<button type="submit" class="btn btn-primary">
+				    <i class="ri-logout-box-r-line"></i> ログアウト
+				</button>
+		    </form>
+		</div>
         <div class="header">
             <h1 class="app-title">メモ一覧</h1>
             <a th:href="@{/memos/new}" class="btn btn-primary">
